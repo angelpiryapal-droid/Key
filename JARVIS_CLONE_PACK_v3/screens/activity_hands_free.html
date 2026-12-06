@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunset">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JARVIS - activity_hands_free</title>
+<style>
+[data-theme=light]{--windowBackground:#EEF2F9;--colorPrimary:#2F6BFF;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(255,255,255,0.722);--colorOnSurface:#0F172A;--themeBg:#EEF2F9;--themeSurface:rgba(255,255,255,0.722);--themeCardBg:rgba(255,255,255,0.722);--themeCardBorder:#CBD5E1;--themeCardGlassStart:rgba(255,255,255,0.941);--themeCardGlassEnd:rgba(255,255,255,0.651);--themeDockBg:rgba(255,255,255,0.800);--themeDockGlassStart:rgba(255,255,255,0.980);--themeDockGlassEnd:rgba(255,255,255,0.722);--themeDockBorder:#CBD5E1;--themeGlassSpecular:#FFFFFF;--themeChipBg:rgba(255,255,255,0.400);--themeInputBg:rgba(255,255,255,0.722);--themeTextPrimary:#0F172A;--themeTextSecondary:#475569;--themeTextMuted:#64748B;--themeAccent1:#2F6BFF;--themeAccent2:#8B5CF6;--themeAccent3:#06B6D4;--themeAccent:#2F6BFF;--themeAccentLight:#E0E7FF}
+[data-theme=light] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(47,107,255,0.149), rgba(47,107,255,0.063), rgba(47,107,255,0.000))}
+[data-theme=light] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(139,92,246,0.125), rgba(139,92,246,0.051), rgba(139,92,246,0.000))}
+[data-theme=light] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(6,182,212,0.102), rgba(6,182,212,0.043), rgba(6,182,212,0.000))}
+[data-theme=dark]{--windowBackground:#070914;--colorPrimary:#5B8CFF;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(20,27,61,0.200);--colorOnSurface:#F8FAFC;--themeBg:#070914;--themeSurface:rgba(20,27,61,0.200);--themeCardBg:rgba(20,27,61,0.200);--themeCardBorder:rgba(91,140,255,0.302);--themeCardGlassStart:rgba(27,38,84,0.302);--themeCardGlassEnd:rgba(15,23,51,0.102);--themeDockBg:rgba(15,21,53,0.400);--themeDockGlassStart:rgba(23,32,72,0.502);--themeDockGlassEnd:rgba(11,16,40,0.302);--themeDockBorder:rgba(91,140,255,0.400);--themeGlassSpecular:#80A5FF;--themeChipBg:rgba(26,36,78,0.200);--themeInputBg:rgba(20,27,61,0.200);--themeTextPrimary:#F8FAFC;--themeTextSecondary:#94A3B8;--themeTextMuted:#64748B;--themeAccent1:#5B8CFF;--themeAccent2:#A78BFA;--themeAccent3:#22D3EE;--themeAccent:#5B8CFF;--themeAccentLight:#1E2858}
+[data-theme=dark] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(91,140,255,0.200), rgba(91,140,255,0.078), rgba(91,140,255,0.000))}
+[data-theme=dark] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(167,139,250,0.149), rgba(167,139,250,0.059), rgba(167,139,250,0.000))}
+[data-theme=dark] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(34,211,238,0.125), rgba(34,211,238,0.047), rgba(34,211,238,0.000))}
+[data-theme=red]{--windowBackground:#0E0307;--colorPrimary:#FF4D5E;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(45,10,19,0.200);--colorOnSurface:#FFF1F2;--themeBg:#0E0307;--themeSurface:rgba(45,10,19,0.200);--themeCardBg:rgba(45,10,19,0.200);--themeCardBorder:rgba(255,77,94,0.349);--themeCardGlassStart:rgba(58,15,26,0.302);--themeCardGlassEnd:rgba(26,5,13,0.102);--themeDockBg:rgba(36,6,14,0.400);--themeDockGlassStart:rgba(48,10,20,0.502);--themeDockGlassEnd:rgba(23,4,9,0.302);--themeDockBorder:rgba(255,77,94,0.400);--themeGlassSpecular:#FFA6B0;--themeChipBg:rgba(56,13,23,0.200);--themeInputBg:rgba(45,10,19,0.200);--themeTextPrimary:#FFF1F2;--themeTextSecondary:#FDA4AF;--themeTextMuted:#BE727E;--themeAccent1:#FF4D5E;--themeAccent2:#FB7185;--themeAccent3:#F97316;--themeAccent:#FF4D5E;--themeAccentLight:#3A0C16}
+[data-theme=red] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(255,77,94,0.200), rgba(255,77,94,0.078), rgba(255,77,94,0.000))}
+[data-theme=red] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(251,113,133,0.149), rgba(251,113,133,0.059), rgba(251,113,133,0.000))}
+[data-theme=red] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(249,115,22,0.125), rgba(249,115,22,0.047), rgba(249,115,22,0.000))}
+[data-theme=sunset]{--windowBackground:#FFF0EA;--colorPrimary:#FF6A3D;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(255,242,236,0.800);--colorOnSurface:#2E1020;--themeBg:#FFF0EA;--themeSurface:rgba(255,242,236,0.800);--themeCardBg:rgba(255,242,236,0.800);--themeCardBorder:rgba(46,16,32,0.251);--themeCardGlassStart:rgba(255,255,255,0.961);--themeCardGlassEnd:rgba(255,226,215,0.702);--themeDockBg:rgba(255,240,235,0.902);--themeDockGlassStart:rgba(255,255,255,0.980);--themeDockGlassEnd:rgba(255,232,223,0.800);--themeDockBorder:rgba(46,16,32,0.251);--themeGlassSpecular:#FFFFFF;--themeChipBg:rgba(255,255,255,0.502);--themeInputBg:rgba(255,242,236,0.800);--themeTextPrimary:#2E1020;--themeTextSecondary:#783A5B;--themeTextMuted:#9C6282;--themeAccent1:#FF6A3D;--themeAccent2:#F43F5E;--themeAccent3:#8B5CF6;--themeAccent:#FF6A3D;--themeAccentLight:#FFE6DD}
+[data-theme=sunset] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(255,106,61,0.149), rgba(255,106,61,0.063), rgba(255,106,61,0.000))}
+[data-theme=sunset] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(244,63,94,0.125), rgba(244,63,94,0.051), rgba(244,63,94,0.000))}
+[data-theme=sunset] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(139,92,246,0.102), rgba(139,92,246,0.043), rgba(139,92,246,0.000))}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--themeBg);font-family:Roboto,"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--themeTextPrimary)}
+body{-webkit-font-smoothing:antialiased}
+.v{position:relative;display:block}
+.v.gone{display:none!important}
+.v.invisible{visibility:hidden}
+.tv{display:block;word-wrap:break-word;overflow-wrap:break-word}
+.tv.flex{display:flex}
+.ll{display:flex}
+.fl{display:grid}
+.fl>*{grid-area:1/1}
+.cl{position:relative}
+.cl>.cc{position:absolute;left:0;top:0}
+.sv{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.sv::-webkit-scrollbar{display:none}
+.hsv{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;display:flex}
+.hsv::-webkit-scrollbar{display:none}
+svg.vec{display:block;flex-shrink:0}
+svg.vec.tint path{fill:var(--tint)!important}
+.ivw{display:block;flex-shrink:0;overflow:hidden}
+.ivw img,.ivw svg{width:100%;height:100%;display:block}
+.ivw svg.nat{width:auto;height:auto}
+.ivw img.fit{object-fit:contain}.ivw img.crop{object-fit:cover}.ivw img.xy{object-fit:fill}
+button.v,.btn{cursor:pointer;border:0;font-family:inherit;display:flex;align-items:center;justify-content:center;text-align:center}
+.mb{min-height:40px;padding:0 24px;border-radius:20px;font-size:14px;font-weight:500;letter-spacing:.0178em;background:var(--colorPrimary);color:var(--colorOnPrimary)}
+.mb.outlined{background:transparent;color:var(--colorPrimary);border:1px solid var(--themeCardBorder)}
+.mb.text{background:transparent;color:var(--colorPrimary);padding:0 12px}
+.mb .ic{margin-right:8px;display:flex}
+.rb{display:flex;align-items:center;cursor:pointer}
+.rb .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--themeTextMuted);flex-shrink:0;position:relative;margin-right:8px}
+.rb.checked .dot{border-color:var(--themeAccent)}
+.rb.checked .dot:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--themeAccent)}
+.rb.nodot .dot{display:none}
+.sw{position:relative;display:inline-block;min-width:52px;min-height:32px;flex-shrink:0}
+.swl{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.swl .swt{flex:1;padding-right:12px}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw .tr{position:absolute;inset:0;border-radius:16px;border:2px solid var(--themeTextMuted);background:var(--themeCardBg);transition:.2s}
+.sw .th{position:absolute;left:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--themeTextMuted);transition:.2s}
+.sw input:checked~.tr{background:var(--themeAccent);border-color:var(--themeAccent)}
+.sw input:checked~.th{left:28px;width:24px;height:24px;margin-top:-12px;background:#fff}
+input.et,textarea.et,select.et{font-family:inherit;border:0;outline:0;background:transparent;width:100%}
+.til{position:relative;display:block;border:1px solid var(--themeCardBorder);border-radius:12px;padding:0}
+.til input{padding:16px;font-size:16px;color:var(--themeTextPrimary)}
+.til .lbl{position:absolute;left:12px;top:-8px;padding:0 4px;font-size:12px;background:var(--themeBg);color:var(--themeTextMuted)}
+.recycler{overflow-y:auto;scrollbar-width:none}
+.webview{overflow:hidden;position:relative}
+.webview iframe{border:0;width:100%;height:100%;background:transparent;display:block}
+.layer{position:absolute;z-index:-1;pointer-events:none}
+.iso{isolation:isolate}
+::placeholder{color:var(--themeTextMuted);opacity:1}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+</style></head>
+<body>
+<div class="v fl" style="height:100%;background:var(--themeBg)"><div class="v sv" style="justify-self:stretch;align-self:stretch;display:flex;flex-direction:column"><div class="v ll" style="padding-top:36px;padding-bottom:48px;padding-left:20px;padding-right:20px;flex-direction:column;align-items:flex-start"><div class="v ll" style="align-self:stretch;margin-bottom:24px;flex-direction:row;align-items:center"><div class="v ivw btn flexc" style="width:44px;flex-shrink:0;height:44px;border-radius:16px 16px 16px 16px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));--tint:var(--themeTextPrimary);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer" id="btnBack" aria-label="Back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" class="vec nat tint"><path d="M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z" fill="#F4F4F6"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:19px;color:var(--themeTextPrimary);font-weight:700">Hands-Free &amp; App Control</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Autonomous Voice Automation Guide</div></div></div>
+<div class="v ll" style="align-self:stretch;margin-bottom:20px;padding-top:22px;padding-bottom:22px;padding-left:22px;padding-right:22px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:center"><div class="v ivw flexc" style="width:140px;flex-shrink:0;height:48px;display:flex;align-items:center;justify-content:center" aria-label="Jarvis Logo"><img class="fit" src="ic_jarvis_logo.png" alt=""></div>
+<div class="v tv" style="margin-top:12px;font-size:16px;color:var(--themeTextPrimary);font-weight:700">Autonomous Device Control</div>
+<div class="v tv flex" style="margin-top:3px;font-size:12.5px;color:var(--themeTextMuted);line-height:16.625px;text-align:center;align-items:center;justify-content:center"><span>Control WhatsApp, YouTube, and phone settings completely hands-free with your voice.</span></div>
+<div class="v ll" style="margin-top:14px;padding-top:6px;padding-bottom:6px;padding-left:14px;padding-right:14px;border-radius:14px 14px 14px 14px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeChipBg), var(--themeCardGlassEnd));flex-direction:row;align-items:center"><div class="v iso" style="width:8px;flex-shrink:0;height:8px;position:relative" id="dotAccessibilityStatus"><div class="layer" style="inset:0px 0px 0px 0px;border-radius:50%;border:2px solid rgba(255,255,255,0.902);background:#10B981"></div><div class="layer" style="inset:3px 12px 0px 12px;border-radius:50%;background:#10B981"></div></div>
+<div class="v tv" style="margin-left:8px;font-size:11px;color:var(--themeTextPrimary);font-weight:700;letter-spacing:0.08em" id="tvAccessibilityStatus">HANDS-FREE SERVICE: ACTIVE</div></div>
+<button class="v mb" style="align-self:stretch;margin-top:16px;min-height:48px;font-size:14px;color:#FFFFFF;font-weight:700;border-radius:14px;background:var(--themeAccent)" id="btnToggleAccessibility">Configure Accessibility Service</button></div>
+<div class="v tv" style="margin-bottom:10px;font-size:11px;color:var(--themeAccent);font-weight:700;letter-spacing:0.1em">HOW IT WORKS (EASY GUIDE)</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:20px;padding-top:20px;padding-bottom:20px;padding-left:20px;padding-right:20px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v ll" style="align-self:stretch;margin-bottom:16px;flex-direction:row;align-items:flex-start"><div class="v fl" style="width:38px;flex-shrink:0;height:38px;border-radius:16px 16px 16px 16px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd))"><div class="v ivw flexc" style="width:20px;height:20px;justify-self:center;align-self:center;--tint:var(--themeAccent);display:flex;align-items:center;justify-content:center" aria-label="Mic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M12,14c1.66,0 3,-1.34 3,-3V5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6c0,1.66 1.34,3 3,3zM17.3,11c0,3 -2.54,5.1 -5.3,5.1S6.7,14 6.7,11H5c0,3.41 2.72,6.23 6,6.72V21h2v-3.28c3.28,-0.48 6,-3.3 6,-6.72h-1.7z" fill="#FFFFFF"/></svg></div></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">1. Hold the Microphone Button</div>
+<div class="v tv" style="margin-top:2px;font-size:12.5px;color:var(--themeTextMuted);line-height:16.625px">Hold the center mic button or tap the 3D Orb to speak. You don&#x27;t need to type or navigate manually.</div></div></div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;margin-bottom:16px;background:var(--themeCardBorder)"></div>
+<div class="v ll" style="align-self:stretch;margin-bottom:16px;flex-direction:row;align-items:flex-start"><div class="v fl" style="width:38px;flex-shrink:0;height:38px;border-radius:16px 16px 16px 16px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd))"><div class="v ivw flexc" style="width:20px;height:20px;justify-self:center;align-self:center;--tint:var(--themeAccent);display:flex;align-items:center;justify-content:center" aria-label="Brain"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M11.99,18.54l-7.37,-5.73L3,14.07l9,7 9,-7 -1.63,-1.27zM12,16l7.36,-5.73L21,9.07l-9,-7 -9,7 1.63,1.27z" fill="#FFFFFF"/></svg></div></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">2. Gemini 3.8 Live Brain</div>
+<div class="v tv" style="margin-top:2px;font-size:12.5px;color:var(--themeTextMuted);line-height:16.625px">Your speech is processed in real time using Google&#x27;s latest Gemini 3.8 Live model. It understands context in Hindi, Urdu, English, Hinglish, and regional languages.</div></div></div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;margin-bottom:16px;background:var(--themeCardBorder)"></div>
+<div class="v ll" style="align-self:stretch;flex-direction:row;align-items:flex-start"><div class="v fl" style="width:38px;flex-shrink:0;height:38px;border-radius:16px 16px 16px 16px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd))"><div class="v ivw flexc" style="width:20px;height:20px;justify-self:center;align-self:center;--tint:var(--themeAccent);display:flex;align-items:center;justify-content:center" aria-label="Automation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M4,11h5V4H4v7zM4,20h5v-7H4v7zM13,20h7v-7h-7v7zM13,4v7h7V4h-7z" fill="#2563EB"/></svg></div></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">3. Digital Hands on Your Mobile</div>
+<div class="v tv" style="margin-top:2px;font-size:12.5px;color:var(--themeTextMuted);line-height:16.625px">Jarvis uses your phone&#x27;s built-in Android accessibility service to type messages, tap send, search YouTube, and adjust settings just like your own hands.</div></div></div></div>
+<div class="v tv" style="margin-bottom:10px;font-size:11px;color:var(--themeAccent);font-weight:700;letter-spacing:0.1em">HOW TO ALLOW ALL PERMISSIONS</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:20px;padding-top:20px;padding-bottom:20px;padding-left:20px;padding-right:20px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v tv" style="align-self:stretch;font-size:15px;color:var(--themeTextPrimary);font-weight:700">Why does Jarvis need Accessibility Permission?</div>
+<div class="v tv" style="align-self:stretch;margin-top:6px;font-size:13px;color:var(--themeTextMuted);line-height:18.21px">Android protects other apps from being controlled. For Jarvis to send WhatsApp messages or open YouTube videos on your command, you must grant the Jarvis Accessibility Service permission.</div>
+<div class="v ll" style="align-self:stretch;margin-top:14px;padding-top:14px;padding-bottom:14px;padding-left:14px;padding-right:14px;border-radius:16px 16px 16px 16px;background:transparent;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:12.5px;color:var(--themeAccent);font-weight:700">Quick Steps to Enable:</div>
+<div class="v tv" style="margin-top:6px;font-size:12.5px;color:var(--themeTextPrimary);line-height:18.625px">1. Tap the &#x27;Open Accessibility Settings&#x27; button below.<br>2. Tap &#x27;Downloaded Apps&#x27; or &#x27;Installed Services&#x27;.<br>3. Tap &#x27;Jarvis Accessibility Service&#x27;.<br>4. Turn the switch ON and tap &#x27;Allow&#x27;.</div></div>
+<button class="v mb" style="align-self:stretch;margin-top:14px;min-height:48px;font-size:14px;color:#FFFFFF;font-weight:700;border-radius:12px;background:var(--themeAccent)" id="btnOpenAccessibilitySettings">Open Accessibility Settings</button>
+<button class="v mb outlined" style="align-self:stretch;margin-top:8px;min-height:48px;font-size:14px;color:var(--themeAccent);font-weight:700;border-radius:12px;border:1px solid var(--themeAccent)" id="btnOpenAllPermissions">Grant All System Authorizations</button></div>
+<div class="v tv" style="margin-bottom:10px;font-size:11px;color:var(--themeAccent);font-weight:700;letter-spacing:0.1em">VOICE COMMANDS CATALOG</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:20px;padding-top:18px;padding-bottom:18px;padding-left:18px;padding-right:18px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:14px;color:var(--themeTextPrimary);font-weight:700">💬 WhatsApp Hands-Free Commands</div>
+<div class="v tv" style="align-self:stretch;margin-top:4px;font-size:12.5px;color:var(--themeTextMuted);line-height:17.625px">• &quot;Send WhatsApp to Rahul saying I will reach in 10 minutes&quot;<br>• &quot;Call Mom on WhatsApp&quot;<br>• &quot;Make a video call to Priya on WhatsApp&quot;<br>• &quot;Delete last message for everyone&quot;</div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;margin-top:12px;margin-bottom:12px;background:var(--themeCardBorder)"></div>
+<div class="v tv" style="font-size:14px;color:var(--themeTextPrimary);font-weight:700">🎬 YouTube &amp; Music Commands</div>
+<div class="v tv" style="align-self:stretch;margin-top:4px;font-size:12.5px;color:var(--themeTextMuted);line-height:17.625px">• &quot;Play Arijit Singh songs on YouTube&quot;<br>• &quot;Search Iron Man highlights on YouTube&quot;<br>• &quot;Pause YouTube video&quot; / &quot;Play next song&quot;<br>• &quot;Make video fullscreen&quot;</div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;margin-top:12px;margin-bottom:12px;background:var(--themeCardBorder)"></div>
+<div class="v tv" style="font-size:14px;color:var(--themeTextPrimary);font-weight:700">📱 Phone Hardware &amp; Settings</div>
+<div class="v tv" style="align-self:stretch;margin-top:4px;font-size:12.5px;color:var(--themeTextMuted);line-height:17.625px">• &quot;Turn on flashlight / torch&quot;<br>• &quot;Increase volume to 80%&quot; / &quot;Mute sound&quot;<br>• &quot;Set brightness to 50%&quot;<br>• &quot;Turn on Bluetooth&quot; / &quot;Open Instagram&quot;</div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;margin-top:12px;margin-bottom:12px;background:var(--themeCardBorder)"></div>
+<div class="v tv" style="font-size:14px;color:var(--themeTextPrimary);font-weight:700">🧠 Neural Memory &amp; Daily Life</div>
+<div class="v tv" style="align-self:stretch;margin-top:4px;font-size:12.5px;color:var(--themeTextMuted);line-height:17.625px">• &quot;Remember that my passport is in the blue bag&quot;<br>• &quot;Where is my passport?&quot;<br>• &quot;What is the weather outside?&quot;<br>• &quot;Good morning Jarvis, what is my schedule today?&quot;</div></div>
+<div class="v tv" style="margin-bottom:10px;font-size:11px;color:var(--themeAccent);font-weight:700;letter-spacing:0.1em">AI MODEL &amp; RELEASE API</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:24px;padding-top:20px;padding-bottom:20px;padding-left:20px;padding-right:20px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">Best Selected Model: Gemini 3.8 Live</div>
+<div class="v tv" style="align-self:stretch;margin-top:4px;font-size:12.5px;color:var(--themeTextMuted);line-height:16.625px">The app comes pre-configured with Google&#x27;s gemini-3.8-live model and embedded release API key. Ultra-low latency voice streaming with immediate responses.</div>
+<button class="v mb outlined" style="align-self:stretch;margin-top:14px;min-height:48px;font-size:14px;color:var(--themeAccent);font-weight:700;border-radius:12px;border:1px solid var(--themeAccent)" id="btnConfigureApi">Manage API Key &amp; Models</button></div>
+<div class="v tv" style="margin-bottom:10px;font-size:11px;color:var(--themeAccent);font-weight:700;letter-spacing:0.1em">COMMUNITY &amp; DISCUSSION GROUPS</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:24px;padding-top:6px;padding-bottom:6px;padding-left:16px;padding-right:16px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v ll" style="align-self:stretch;padding-top:14px;padding-bottom:14px;border-radius:16px 16px 16px 16px;background:transparent;flex-direction:row;align-items:center" id="btnHandsFreeOfficialTelegram"><div class="v ivw flexc" style="width:36px;flex-shrink:0;height:36px;--tint:var(--themeAccent);display:flex;align-items:center;justify-content:center" aria-label="Official Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M2.01,21L23,12 2.01,3 2,10l15,2 -15,2z" fill="#2563EB"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">Official Telegram Channel</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Get announcements &amp; new release updates</div></div>
+<div class="v ivw flexc" style="width:18px;flex-shrink:0;height:18px;--tint:var(--themeTextMuted);display:flex;align-items:center;justify-content:center" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M8.59,16.59L13.17,12 8.59,7.41 10,6l6,6 -6,6 -1.41,-1.41z" fill="#94A3B8"/></svg></div></div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;background:var(--themeCardBorder)"></div>
+<div class="v ll" style="align-self:stretch;padding-top:14px;padding-bottom:14px;border-radius:16px 16px 16px 16px;background:transparent;flex-direction:row;align-items:center" id="btnHandsFreeDiscussion"><div class="v ivw flexc" style="width:36px;flex-shrink:0;height:36px;--tint:var(--themeAccent);display:flex;align-items:center;justify-content:center" aria-label="Discussion Group"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M2.01,21L23,12 2.01,3 2,10l15,2 -15,2z" fill="#2563EB"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">Telegram Discussion Group</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Source code talk &amp; community discussions</div></div>
+<div class="v ivw flexc" style="width:18px;flex-shrink:0;height:18px;--tint:var(--themeTextMuted);display:flex;align-items:center;justify-content:center" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M8.59,16.59L13.17,12 8.59,7.41 10,6l6,6 -6,6 -1.41,-1.41z" fill="#94A3B8"/></svg></div></div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;background:var(--themeCardBorder)"></div>
+<div class="v ll" style="align-self:stretch;padding-top:14px;padding-bottom:14px;border-radius:16px 16px 16px 16px;background:transparent;flex-direction:row;align-items:center" id="btnHandsFreeInstagram"><div class="v ivw flexc" style="width:36px;flex-shrink:0;height:36px;--tint:var(--themeAccent);display:flex;align-items:center;justify-content:center" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M12,2.163c3.204,0 3.584,0.012 4.85,0.07 3.252,0.148 4.771,1.691 4.919,4.919 0.058,1.265 0.069,1.645 0.069,4.849 0,3.205 -0.012,3.584 -0.069,4.849 -0.149,3.225 -1.664,4.771 -4.919,4.919 -1.266,0.058 -1.644,0.07 -4.85,0.07 -3.204,0 -3.584,-0.012 -4.849,-0.07 -3.26,-0.149 -4.771,-1.699 -4.919,-4.92 -0.058,-1.265 -0.07,-1.644 -0.07,-4.849 0,-3.204 0.013,-3.583 0.07,-4.849 0.149,-3.227 1.664,-4.771 4.919,-4.919 1.266,-0.057 1.645,-0.069 4.849,-0.069M12,0C8.741,0 8.333,0.014 7.053,0.072 2.695,0.272 0.273,2.69 0.073,7.052 0.014,8.333 0,8.741 0,12c0,3.259 0.014,3.668 0.072,4.948 0.2,4.358 2.618,6.78 6.98,6.98 1.281,0.058 1.689,0.072 4.948,0.072 3.259,0 3.668,-0.014 4.948,-0.072 4.354,-0.2 6.782,-2.618 6.979,-6.98 0.059,-1.28 0.073,-1.689 0.073,-4.948 0,-3.259 -0.014,-3.667 -0.072,-4.947 -0.196,-4.354 -2.617,-6.78 -6.979,-6.98C15.668,0.014 15.259,0 12,0zm0,5.838a6.162,6.162 0,1 0,0 12.324,6.162 6.162 0,0 0,0 -12.324zM12,16a4,4 0,1 1,0 -8,4 4,0 0 1,0 8zm6.406,-11.845a1.44,1.44 0,1 0,0 2.881,1.44 1.44 0,0 0,0 -2.881z" fill="#2563EB"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">Follow on Instagram</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">@techgptx.ai</div></div>
+<div class="v ivw flexc" style="width:18px;flex-shrink:0;height:18px;--tint:var(--themeTextMuted);display:flex;align-items:center;justify-content:center" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M8.59,16.59L13.17,12 8.59,7.41 10,6l6,6 -6,6 -1.41,-1.41z" fill="#94A3B8"/></svg></div></div></div>
+<div class="v tv flex" style="align-self:stretch;font-size:11.5px;color:var(--themeTextMuted);line-height:16.455px;text-align:center;align-items:center;justify-content:center" id="tvFooterHandsFree"><span>JARVIS INTELLIGENCE OS • TECHGPT X<br>Autonomous Hands-Free Architecture</span></div></div></div></div>
+<script>
+(function(){
+function num(v,d){return v===undefined||v===null?d:v}
+function solve(cl){
+  if(!cl||cl.dataset.solved==='busy')return;
+  cl.dataset.solved='busy';
+  var cs=getComputedStyle(cl);
+  var pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+  var W=cl.clientWidth-pl-pr,H=cl.clientHeight-pt-pb;
+  if(cl.dataset.hw){
+    var ks=[].slice.call(cl.children).filter(function(e){return e.classList.contains('cc')&&e.dataset.c});
+    var mx=0;
+    ks.forEach(function(e){var c=JSON.parse(e.dataset.c);var hh;
+      if(typeof c.h==='number')hh=c.h;else{e.style.width=(typeof c.w==='number'?c.w+'px':'auto');e.style.height='auto';e.style.maxWidth=W+'px';e.style.visibility='hidden';hh=Math.ceil(e.getBoundingClientRect().height-0.01)}
+      mx=Math.max(mx,hh+(c.mt||0)+(c.mb||0))});
+    cl.style.height=(mx+pt+pb)+'px';H=mx;
+  }
+  var kids=[].slice.call(cl.children).filter(function(e){return e.classList.contains('cc')&&e.dataset.c});
+  if(!(W>0)||!(H>0)){cl.dataset.solved='';return}
+  var info={};
+  kids.forEach(function(e){var c=JSON.parse(e.dataset.c);c.el=e;c.id=e.id;info[e.id||('#'+kids.indexOf(e))]=c;e._c=c;c.R={};c.sz={}});
+  var byId={};kids.forEach(function(e){if(e.id)byId[e.id]=e._c});
+  function edge(tid,side){
+    if(tid==='parent'){return {l:0,t:0,r:W,b:H}[side]}
+    var t=byId[tid];if(!t)return undefined;return t.R[side];
+  }
+  var natural=function(c,fw,maxw){
+    var e=c.el;e.style.width=fw!=null?fw+'px':'auto';e.style.height='auto';
+    e.style.maxWidth=(maxw!=null?maxw:W)+'px';
+    var r=e.getBoundingClientRect();return {w:Math.ceil(r.width-0.01),h:Math.ceil(r.height-0.01)};
+  };
+  for(var it=0;it<12;it++){
+    var changed=false;
+    kids.forEach(function(e){
+      var c=e._c,R=c.R;
+      var L=undefined,Rr=undefined,T=undefined,B=undefined;
+      if(c.l){var v=edge(c.l[0],c.l[1]);if(v!==undefined)L=v+num(c.ml,0)}
+      if(c.r){var v=edge(c.r[0],c.r[1]);if(v!==undefined)Rr=v-num(c.mr,0)}
+      if(c.t){var v=edge(c.t[0],c.t[1]);if(v!==undefined)T=v+num(c.mt,0)}
+      if(c.b){var v=edge(c.b[0],c.b[1]);if(v!==undefined)B=v-num(c.mb,0)}
+      if(c.l&&L===undefined||c.r&&Rr===undefined||c.t&&T===undefined||c.b&&B===undefined)return;
+      var w,h;
+      var aw=(L!==undefined&&Rr!==undefined)?Math.max(0,Rr-L):null;
+      var ah=(T!==undefined&&B!==undefined)?Math.max(0,B-T):null;
+      if(c.w==='match')w=W-num(c.ml,0)-num(c.mr,0);
+      else if(c.w==='cons'){w=aw!==null?aw:0;if(c.wp)w=c.wp*W}
+      else if(typeof c.w==='number')w=c.w;
+      if(c.h==='match')h=H-num(c.mt,0)-num(c.mb,0);
+      else if(c.h==='cons'){h=ah!==null?ah:0;if(c.hp)h=c.hp*H}
+      else if(typeof c.h==='number')h=c.h;
+      if(w===undefined||h===undefined){
+        var avail=aw!==null?aw:W-num(c.ml,0)-num(c.mr,0);
+        var nat=natural(c,w!==undefined?w:null,avail);
+        if(w===undefined)w=Math.min(nat.w,avail);
+        if(h===undefined){
+          if(nat.w!==w||w!==undefined){nat=natural(c,w,avail)}
+          h=nat.h;
+        }
+      }
+      var left,top;
+      if(L!==undefined&&Rr!==undefined){var hb=num(c.hb,.5);left=L+(Rr-L-w)*hb}
+      else if(L!==undefined)left=L;
+      else if(Rr!==undefined)left=Rr-w;
+      else left=num(c.ml,0);
+      if(T!==undefined&&B!==undefined){var vb=num(c.vb,.5);top=T+(B-T-h)*vb}
+      else if(T!==undefined)top=T;
+      else if(B!==undefined)top=B-h;
+      else top=num(c.mt,0);
+      var nr={l:left,t:top,r:left+w,b:top+h,w:w,h:h};
+      if(R.l!==nr.l||R.t!==nr.t||R.r!==nr.r||R.b!==nr.b){changed=true}
+      c.R=nr;
+    });
+    if(!changed)break;
+  }
+  kids.forEach(function(e){
+    var c=e._c,R=c.R;
+    if(R.w===undefined)return;
+    e.style.left=(R.l+pl)+'px';e.style.top=(R.t+pt)+'px';e.style.width=R.w+'px';e.style.height=R.h+'px';e.style.maxWidth='none';
+    e.style.visibility='';
+  });
+  cl.dataset.solved='1';
+}
+function solveAll(root){
+  (root||document).querySelectorAll('.cl').forEach(solve);
+}
+window.solveConstraints=solveAll;
+window.addEventListener('load',function(){solveAll();setTimeout(solveAll,150);setTimeout(solveAll,600)});
+window.addEventListener('resize',function(){document.querySelectorAll('.cl').forEach(function(e){e.dataset.solved=''});solveAll()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){document.querySelectorAll('.cl').forEach(function(e){e.dataset.solved=''});solveAll()});
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var rb=e.target.closest('.rb');
+  if(rb){var g=rb.closest('[data-radiogroup]');if(g){g.querySelectorAll('.rb').forEach(function(x){x.classList.remove('checked')});}rb.classList.add('checked');}
+});
+</script>
+</body></html>

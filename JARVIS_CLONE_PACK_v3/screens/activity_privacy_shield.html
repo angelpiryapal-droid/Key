@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunset">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JARVIS - activity_privacy_shield</title>
+<style>
+[data-theme=light]{--windowBackground:#EEF2F9;--colorPrimary:#2F6BFF;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(255,255,255,0.722);--colorOnSurface:#0F172A;--themeBg:#EEF2F9;--themeSurface:rgba(255,255,255,0.722);--themeCardBg:rgba(255,255,255,0.722);--themeCardBorder:#CBD5E1;--themeCardGlassStart:rgba(255,255,255,0.941);--themeCardGlassEnd:rgba(255,255,255,0.651);--themeDockBg:rgba(255,255,255,0.800);--themeDockGlassStart:rgba(255,255,255,0.980);--themeDockGlassEnd:rgba(255,255,255,0.722);--themeDockBorder:#CBD5E1;--themeGlassSpecular:#FFFFFF;--themeChipBg:rgba(255,255,255,0.400);--themeInputBg:rgba(255,255,255,0.722);--themeTextPrimary:#0F172A;--themeTextSecondary:#475569;--themeTextMuted:#64748B;--themeAccent1:#2F6BFF;--themeAccent2:#8B5CF6;--themeAccent3:#06B6D4;--themeAccent:#2F6BFF;--themeAccentLight:#E0E7FF}
+[data-theme=light] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(47,107,255,0.149), rgba(47,107,255,0.063), rgba(47,107,255,0.000))}
+[data-theme=light] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(139,92,246,0.125), rgba(139,92,246,0.051), rgba(139,92,246,0.000))}
+[data-theme=light] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(6,182,212,0.102), rgba(6,182,212,0.043), rgba(6,182,212,0.000))}
+[data-theme=dark]{--windowBackground:#070914;--colorPrimary:#5B8CFF;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(20,27,61,0.200);--colorOnSurface:#F8FAFC;--themeBg:#070914;--themeSurface:rgba(20,27,61,0.200);--themeCardBg:rgba(20,27,61,0.200);--themeCardBorder:rgba(91,140,255,0.302);--themeCardGlassStart:rgba(27,38,84,0.302);--themeCardGlassEnd:rgba(15,23,51,0.102);--themeDockBg:rgba(15,21,53,0.400);--themeDockGlassStart:rgba(23,32,72,0.502);--themeDockGlassEnd:rgba(11,16,40,0.302);--themeDockBorder:rgba(91,140,255,0.400);--themeGlassSpecular:#80A5FF;--themeChipBg:rgba(26,36,78,0.200);--themeInputBg:rgba(20,27,61,0.200);--themeTextPrimary:#F8FAFC;--themeTextSecondary:#94A3B8;--themeTextMuted:#64748B;--themeAccent1:#5B8CFF;--themeAccent2:#A78BFA;--themeAccent3:#22D3EE;--themeAccent:#5B8CFF;--themeAccentLight:#1E2858}
+[data-theme=dark] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(91,140,255,0.200), rgba(91,140,255,0.078), rgba(91,140,255,0.000))}
+[data-theme=dark] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(167,139,250,0.149), rgba(167,139,250,0.059), rgba(167,139,250,0.000))}
+[data-theme=dark] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(34,211,238,0.125), rgba(34,211,238,0.047), rgba(34,211,238,0.000))}
+[data-theme=red]{--windowBackground:#0E0307;--colorPrimary:#FF4D5E;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(45,10,19,0.200);--colorOnSurface:#FFF1F2;--themeBg:#0E0307;--themeSurface:rgba(45,10,19,0.200);--themeCardBg:rgba(45,10,19,0.200);--themeCardBorder:rgba(255,77,94,0.349);--themeCardGlassStart:rgba(58,15,26,0.302);--themeCardGlassEnd:rgba(26,5,13,0.102);--themeDockBg:rgba(36,6,14,0.400);--themeDockGlassStart:rgba(48,10,20,0.502);--themeDockGlassEnd:rgba(23,4,9,0.302);--themeDockBorder:rgba(255,77,94,0.400);--themeGlassSpecular:#FFA6B0;--themeChipBg:rgba(56,13,23,0.200);--themeInputBg:rgba(45,10,19,0.200);--themeTextPrimary:#FFF1F2;--themeTextSecondary:#FDA4AF;--themeTextMuted:#BE727E;--themeAccent1:#FF4D5E;--themeAccent2:#FB7185;--themeAccent3:#F97316;--themeAccent:#FF4D5E;--themeAccentLight:#3A0C16}
+[data-theme=red] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(255,77,94,0.200), rgba(255,77,94,0.078), rgba(255,77,94,0.000))}
+[data-theme=red] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(251,113,133,0.149), rgba(251,113,133,0.059), rgba(251,113,133,0.000))}
+[data-theme=red] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(249,115,22,0.125), rgba(249,115,22,0.047), rgba(249,115,22,0.000))}
+[data-theme=sunset]{--windowBackground:#FFF0EA;--colorPrimary:#FF6A3D;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(255,242,236,0.800);--colorOnSurface:#2E1020;--themeBg:#FFF0EA;--themeSurface:rgba(255,242,236,0.800);--themeCardBg:rgba(255,242,236,0.800);--themeCardBorder:rgba(46,16,32,0.251);--themeCardGlassStart:rgba(255,255,255,0.961);--themeCardGlassEnd:rgba(255,226,215,0.702);--themeDockBg:rgba(255,240,235,0.902);--themeDockGlassStart:rgba(255,255,255,0.980);--themeDockGlassEnd:rgba(255,232,223,0.800);--themeDockBorder:rgba(46,16,32,0.251);--themeGlassSpecular:#FFFFFF;--themeChipBg:rgba(255,255,255,0.502);--themeInputBg:rgba(255,242,236,0.800);--themeTextPrimary:#2E1020;--themeTextSecondary:#783A5B;--themeTextMuted:#9C6282;--themeAccent1:#FF6A3D;--themeAccent2:#F43F5E;--themeAccent3:#8B5CF6;--themeAccent:#FF6A3D;--themeAccentLight:#FFE6DD}
+[data-theme=sunset] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(255,106,61,0.149), rgba(255,106,61,0.063), rgba(255,106,61,0.000))}
+[data-theme=sunset] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(244,63,94,0.125), rgba(244,63,94,0.051), rgba(244,63,94,0.000))}
+[data-theme=sunset] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(139,92,246,0.102), rgba(139,92,246,0.043), rgba(139,92,246,0.000))}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--themeBg);font-family:Roboto,"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--themeTextPrimary)}
+body{-webkit-font-smoothing:antialiased}
+.v{position:relative;display:block}
+.v.gone{display:none!important}
+.v.invisible{visibility:hidden}
+.tv{display:block;word-wrap:break-word;overflow-wrap:break-word}
+.tv.flex{display:flex}
+.ll{display:flex}
+.fl{display:grid}
+.fl>*{grid-area:1/1}
+.cl{position:relative}
+.cl>.cc{position:absolute;left:0;top:0}
+.sv{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.sv::-webkit-scrollbar{display:none}
+.hsv{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;display:flex}
+.hsv::-webkit-scrollbar{display:none}
+svg.vec{display:block;flex-shrink:0}
+svg.vec.tint path{fill:var(--tint)!important}
+.ivw{display:block;flex-shrink:0;overflow:hidden}
+.ivw img,.ivw svg{width:100%;height:100%;display:block}
+.ivw svg.nat{width:auto;height:auto}
+.ivw img.fit{object-fit:contain}.ivw img.crop{object-fit:cover}.ivw img.xy{object-fit:fill}
+button.v,.btn{cursor:pointer;border:0;font-family:inherit;display:flex;align-items:center;justify-content:center;text-align:center}
+.mb{min-height:40px;padding:0 24px;border-radius:20px;font-size:14px;font-weight:500;letter-spacing:.0178em;background:var(--colorPrimary);color:var(--colorOnPrimary)}
+.mb.outlined{background:transparent;color:var(--colorPrimary);border:1px solid var(--themeCardBorder)}
+.mb.text{background:transparent;color:var(--colorPrimary);padding:0 12px}
+.mb .ic{margin-right:8px;display:flex}
+.rb{display:flex;align-items:center;cursor:pointer}
+.rb .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--themeTextMuted);flex-shrink:0;position:relative;margin-right:8px}
+.rb.checked .dot{border-color:var(--themeAccent)}
+.rb.checked .dot:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--themeAccent)}
+.rb.nodot .dot{display:none}
+.sw{position:relative;display:inline-block;min-width:52px;min-height:32px;flex-shrink:0}
+.swl{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.swl .swt{flex:1;padding-right:12px}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw .tr{position:absolute;inset:0;border-radius:16px;border:2px solid var(--themeTextMuted);background:var(--themeCardBg);transition:.2s}
+.sw .th{position:absolute;left:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--themeTextMuted);transition:.2s}
+.sw input:checked~.tr{background:var(--themeAccent);border-color:var(--themeAccent)}
+.sw input:checked~.th{left:28px;width:24px;height:24px;margin-top:-12px;background:#fff}
+input.et,textarea.et,select.et{font-family:inherit;border:0;outline:0;background:transparent;width:100%}
+.til{position:relative;display:block;border:1px solid var(--themeCardBorder);border-radius:12px;padding:0}
+.til input{padding:16px;font-size:16px;color:var(--themeTextPrimary)}
+.til .lbl{position:absolute;left:12px;top:-8px;padding:0 4px;font-size:12px;background:var(--themeBg);color:var(--themeTextMuted)}
+.recycler{overflow-y:auto;scrollbar-width:none}
+.webview{overflow:hidden;position:relative}
+.webview iframe{border:0;width:100%;height:100%;background:transparent;display:block}
+.layer{position:absolute;z-index:-1;pointer-events:none}
+.iso{isolation:isolate}
+::placeholder{color:var(--themeTextMuted);opacity:1}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+</style></head>
+<body>
+<div class="v fl" style="height:100%;background:var(--themeBg)"><div class="v sv" style="justify-self:stretch;align-self:stretch;display:flex;flex-direction:column"><div class="v ll" style="padding-top:36px;padding-bottom:40px;padding-left:20px;padding-right:20px;flex-direction:column;align-items:flex-start"><div class="v ll" style="align-self:stretch;margin-bottom:24px;flex-direction:row;align-items:center"><div class="v ivw btn flexc" style="width:44px;flex-shrink:0;height:44px;border-radius:16px 16px 16px 16px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));--tint:var(--themeTextPrimary);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer" id="btnBack" aria-label="Back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" class="vec nat tint"><path d="M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z" fill="#F4F4F6"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:19px;color:var(--themeTextPrimary);font-weight:700">Privacy &amp; Data Shield</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Zero-Backend • 100% On-Device Security</div></div></div>
+<div class="v ll" style="align-self:stretch;margin-bottom:20px;padding-top:22px;padding-bottom:22px;padding-left:22px;padding-right:22px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:center"><div class="v ivw flexc" style="width:140px;flex-shrink:0;height:48px;display:flex;align-items:center;justify-content:center" aria-label="Jarvis Logo"><img class="fit" src="ic_jarvis_logo.png" alt=""></div>
+<div class="v tv" style="margin-top:12px;font-size:16px;color:var(--themeTextPrimary);font-weight:700">System Authorized Jarvis TechGPT X</div>
+<div class="v tv" style="margin-top:2px;font-size:12px;color:var(--themeAccent);font-weight:500;letter-spacing:0.08em">Neural Assistant Architecture</div>
+<div class="v ll" style="margin-top:12px;padding-top:5px;padding-bottom:5px;padding-left:12px;padding-right:12px;border-radius:14px 14px 14px 14px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeChipBg), var(--themeCardGlassEnd));flex-direction:row;align-items:center"><div class="v iso" style="width:6px;flex-shrink:0;height:6px;position:relative"><div class="layer" style="inset:0px 0px 0px 0px;border-radius:50%;border:2px solid rgba(255,255,255,0.902);background:#10B981"></div><div class="layer" style="inset:3px 12px 0px 12px;border-radius:50%;background:#10B981"></div></div>
+<div class="v tv" style="margin-left:6px;font-size:10.5px;color:#10B981;font-weight:700;letter-spacing:0.08em">100% PRIVATE • ZERO TRACKING</div></div></div>
+<div class="v tv" style="margin-bottom:10px;font-size:11px;color:var(--themeAccent);font-weight:700;letter-spacing:0.1em">DATA OWNERSHIP &amp; STORAGE</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:20px;padding-top:20px;padding-bottom:20px;padding-left:20px;padding-right:20px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v ll" style="align-self:stretch;margin-bottom:12px;flex-direction:row;align-items:center"><div class="v fl" style="width:44px;flex-shrink:0;height:44px;border-radius:16px 16px 16px 16px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd))"><div class="v ivw flexc" style="width:24px;height:24px;justify-self:center;align-self:center;--tint:var(--themeAccent);display:flex;align-items:center;justify-content:center" aria-label="Shield"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5l-9,-4zM10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z" fill="#2563EB"/></svg></div></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:16px;color:var(--themeTextPrimary);font-weight:700">Your data is on your mobile.</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Zero external server databases</div></div></div>
+<div class="v tv" style="align-self:stretch;font-size:14px;color:var(--themeTextPrimary);line-height:20.38px">In this app there is no backend, nothing. This is a process, totally local on your mobile and Gemini for your conversation. That&#x27;s all. No owner added his database or any sign-up pages.</div>
+<div class="v ll" style="align-self:stretch;margin-top:16px;flex-direction:column;align-items:flex-start"><div class="v tv" style="margin-bottom:6px;font-size:12.5px;color:var(--themeTextMuted)">•  No Sign-Up, No Accounts, No Trackers</div>
+<div class="v tv" style="margin-bottom:6px;font-size:12.5px;color:var(--themeTextMuted)">•  Voice Biometrics run 100% locally on-device</div>
+<div class="v tv" style="font-size:12.5px;color:var(--themeTextMuted)">•  Direct encrypted TLS 1.3 socket to Gemini Live</div></div></div>
+<div class="v tv" style="margin-bottom:10px;font-size:11px;color:var(--themeAccent);font-weight:700;letter-spacing:0.1em">TRANSPARENCY &amp; OPEN SOURCE</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:24px;padding-top:20px;padding-bottom:20px;padding-left:20px;padding-right:20px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v ll" style="align-self:stretch;margin-bottom:12px;flex-direction:row;align-items:center"><div class="v fl" style="width:44px;flex-shrink:0;height:44px;border-radius:16px 16px 16px 16px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd))"><div class="v ivw flexc" style="width:22px;height:22px;justify-self:center;align-self:center;--tint:var(--themeAccent);display:flex;align-items:center;justify-content:center" aria-label="Code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M11.99,18.54l-7.37,-5.73L3,14.07l9,7 9,-7 -1.63,-1.27zM12,16l7.36,-5.73L21,9.07l-9,-7 -9,7 1.63,1.27z" fill="#FFFFFF"/></svg></div></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:16px;color:var(--themeTextPrimary);font-weight:700">Open Source Coming Soon</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Full code transparency for the community</div></div></div>
+<div class="v tv" style="align-self:stretch;font-size:14px;color:var(--themeTextPrimary);line-height:20.38px">And in fact, it will be open source soon. Join if you want source code, Telegram discussion group, Instagram, YouTube. You will get a notification soon that it is open sourced.</div></div>
+<div class="v tv" style="margin-bottom:10px;font-size:11px;color:var(--themeAccent);font-weight:700;letter-spacing:0.1em">COMMUNITY &amp; DISCUSSION GROUPS</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:24px;padding-top:6px;padding-bottom:6px;padding-left:16px;padding-right:16px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v ll" style="align-self:stretch;padding-top:14px;padding-bottom:14px;border-radius:16px 16px 16px 16px;background:transparent;flex-direction:row;align-items:center" id="btnJoinOfficialTelegram"><div class="v ivw flexc" style="width:36px;flex-shrink:0;height:36px;display:flex;align-items:center;justify-content:center" aria-label="Official Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec "><path d="M2.01,21L23,12 2.01,3 2,10l15,2 -15,2z" fill="#2563EB"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">Official Telegram Channel</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Official updates, release notes, and news</div></div>
+<div class="v ivw flexc" style="width:18px;flex-shrink:0;height:18px;--tint:var(--themeTextMuted);display:flex;align-items:center;justify-content:center" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M8.59,16.59L13.17,12 8.59,7.41 10,6l6,6 -6,6 -1.41,-1.41z" fill="#94A3B8"/></svg></div></div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;background:var(--themeCardBorder)"></div>
+<div class="v ll" style="align-self:stretch;padding-top:14px;padding-bottom:14px;border-radius:16px 16px 16px 16px;background:transparent;flex-direction:row;align-items:center" id="btnJoinTelegram"><div class="v ivw flexc" style="width:36px;flex-shrink:0;height:36px;display:flex;align-items:center;justify-content:center" aria-label="Discussion Group"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec "><path d="M2.01,21L23,12 2.01,3 2,10l15,2 -15,2z" fill="#2563EB"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">Telegram Discussion Group</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Get source code updates &amp; developer chat</div></div>
+<div class="v ivw flexc" style="width:18px;flex-shrink:0;height:18px;--tint:var(--themeTextMuted);display:flex;align-items:center;justify-content:center" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M8.59,16.59L13.17,12 8.59,7.41 10,6l6,6 -6,6 -1.41,-1.41z" fill="#94A3B8"/></svg></div></div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;background:var(--themeCardBorder)"></div>
+<div class="v ll" style="align-self:stretch;padding-top:14px;padding-bottom:14px;border-radius:16px 16px 16px 16px;background:transparent;flex-direction:row;align-items:center" id="btnJoinInstagram"><div class="v ivw flexc" style="width:36px;flex-shrink:0;height:36px;display:flex;align-items:center;justify-content:center" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec "><path d="M12,2.163c3.204,0 3.584,0.012 4.85,0.07 3.252,0.148 4.771,1.691 4.919,4.919 0.058,1.265 0.069,1.645 0.069,4.849 0,3.205 -0.012,3.584 -0.069,4.849 -0.149,3.225 -1.664,4.771 -4.919,4.919 -1.266,0.058 -1.644,0.07 -4.85,0.07 -3.204,0 -3.584,-0.012 -4.849,-0.07 -3.26,-0.149 -4.771,-1.699 -4.919,-4.92 -0.058,-1.265 -0.07,-1.644 -0.07,-4.849 0,-3.204 0.013,-3.583 0.07,-4.849 0.149,-3.227 1.664,-4.771 4.919,-4.919 1.266,-0.057 1.645,-0.069 4.849,-0.069M12,0C8.741,0 8.333,0.014 7.053,0.072 2.695,0.272 0.273,2.69 0.073,7.052 0.014,8.333 0,8.741 0,12c0,3.259 0.014,3.668 0.072,4.948 0.2,4.358 2.618,6.78 6.98,6.98 1.281,0.058 1.689,0.072 4.948,0.072 3.259,0 3.668,-0.014 4.948,-0.072 4.354,-0.2 6.782,-2.618 6.979,-6.98 0.059,-1.28 0.073,-1.689 0.073,-4.948 0,-3.259 -0.014,-3.667 -0.072,-4.947 -0.196,-4.354 -2.617,-6.78 -6.979,-6.98C15.668,0.014 15.259,0 12,0zm0,5.838a6.162,6.162 0,1 0,0 12.324,6.162 6.162 0,0 0,0 -12.324zM12,16a4,4 0,1 1,0 -8,4 4,0 0 1,0 8zm6.406,-11.845a1.44,1.44 0,1 0,0 2.881,1.44 1.44 0,0 0,0 -2.881z" fill="#2563EB"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">Instagram Community</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Updates, demos, and behind-the-scenes</div></div>
+<div class="v ivw flexc" style="width:18px;flex-shrink:0;height:18px;--tint:var(--themeTextMuted);display:flex;align-items:center;justify-content:center" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M8.59,16.59L13.17,12 8.59,7.41 10,6l6,6 -6,6 -1.41,-1.41z" fill="#94A3B8"/></svg></div></div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;background:var(--themeCardBorder)"></div>
+<div class="v ll" style="align-self:stretch;padding-top:14px;padding-bottom:14px;border-radius:16px 16px 16px 16px;background:transparent;flex-direction:row;align-items:center" id="btnJoinYoutube"><div class="v ivw flexc" style="width:36px;flex-shrink:0;height:36px;display:flex;align-items:center;justify-content:center" aria-label="YouTube"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec "><path d="M21.58,7.19c-0.23,-0.86 -0.91,-1.54 -1.77,-1.77C18.25,5 12,5 12,5s-6.25,0 -7.81,0.42c-0.86,0.23 -1.54,0.91 -1.77,1.77C2,8.75 2,12 2,12s0,3.25 0.42,4.81c0.23,0.86 0.91,1.54 1.77,1.77C5.75,19 12,19 12,19s6.25,0 7.81,-0.42c0.86,-0.23 1.54,-0.91 1.77,-1.77C22,15.25 22,12 22,12s0,-3.25 -0.42,-4.81zM10,15V9l5.2,3 -5.2,3z" fill="#2563EB"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">YouTube Channel</div>
+<div class="v tv" style="font-size:12px;color:var(--themeTextMuted)">Watch tutorials, features, &amp; release demos</div></div>
+<div class="v ivw flexc" style="width:18px;flex-shrink:0;height:18px;--tint:var(--themeTextMuted);display:flex;align-items:center;justify-content:center" aria-label="Open"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" class="vec tint"><path d="M8.59,16.59L13.17,12 8.59,7.41 10,6l6,6 -6,6 -1.41,-1.41z" fill="#94A3B8"/></svg></div></div></div>
+<div class="v tv flex" style="align-self:stretch;margin-top:8px;font-size:11.5px;color:var(--themeTextMuted);line-height:16.455px;text-align:center;align-items:center;justify-content:center"><span>JARVIS INTELLIGENCE OS • TECHGPT X<br>Engineered with complete local privacy &amp; transparency</span></div></div></div></div>
+<script>
+(function(){
+function num(v,d){return v===undefined||v===null?d:v}
+function solve(cl){
+  if(!cl||cl.dataset.solved==='busy')return;
+  cl.dataset.solved='busy';
+  var cs=getComputedStyle(cl);
+  var pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+  var W=cl.clientWidth-pl-pr,H=cl.clientHeight-pt-pb;
+  if(cl.dataset.hw){
+    var ks=[].slice.call(cl.children).filter(function(e){return e.classList.contains('cc')&&e.dataset.c});
+    var mx=0;
+    ks.forEach(function(e){var c=JSON.parse(e.dataset.c);var hh;
+      if(typeof c.h==='number')hh=c.h;else{e.style.width=(typeof c.w==='number'?c.w+'px':'auto');e.style.height='auto';e.style.maxWidth=W+'px';e.style.visibility='hidden';hh=Math.ceil(e.getBoundingClientRect().height-0.01)}
+      mx=Math.max(mx,hh+(c.mt||0)+(c.mb||0))});
+    cl.style.height=(mx+pt+pb)+'px';H=mx;
+  }
+  var kids=[].slice.call(cl.children).filter(function(e){return e.classList.contains('cc')&&e.dataset.c});
+  if(!(W>0)||!(H>0)){cl.dataset.solved='';return}
+  var info={};
+  kids.forEach(function(e){var c=JSON.parse(e.dataset.c);c.el=e;c.id=e.id;info[e.id||('#'+kids.indexOf(e))]=c;e._c=c;c.R={};c.sz={}});
+  var byId={};kids.forEach(function(e){if(e.id)byId[e.id]=e._c});
+  function edge(tid,side){
+    if(tid==='parent'){return {l:0,t:0,r:W,b:H}[side]}
+    var t=byId[tid];if(!t)return undefined;return t.R[side];
+  }
+  var natural=function(c,fw,maxw){
+    var e=c.el;e.style.width=fw!=null?fw+'px':'auto';e.style.height='auto';
+    e.style.maxWidth=(maxw!=null?maxw:W)+'px';
+    var r=e.getBoundingClientRect();return {w:Math.ceil(r.width-0.01),h:Math.ceil(r.height-0.01)};
+  };
+  for(var it=0;it<12;it++){
+    var changed=false;
+    kids.forEach(function(e){
+      var c=e._c,R=c.R;
+      var L=undefined,Rr=undefined,T=undefined,B=undefined;
+      if(c.l){var v=edge(c.l[0],c.l[1]);if(v!==undefined)L=v+num(c.ml,0)}
+      if(c.r){var v=edge(c.r[0],c.r[1]);if(v!==undefined)Rr=v-num(c.mr,0)}
+      if(c.t){var v=edge(c.t[0],c.t[1]);if(v!==undefined)T=v+num(c.mt,0)}
+      if(c.b){var v=edge(c.b[0],c.b[1]);if(v!==undefined)B=v-num(c.mb,0)}
+      if(c.l&&L===undefined||c.r&&Rr===undefined||c.t&&T===undefined||c.b&&B===undefined)return;
+      var w,h;
+      var aw=(L!==undefined&&Rr!==undefined)?Math.max(0,Rr-L):null;
+      var ah=(T!==undefined&&B!==undefined)?Math.max(0,B-T):null;
+      if(c.w==='match')w=W-num(c.ml,0)-num(c.mr,0);
+      else if(c.w==='cons'){w=aw!==null?aw:0;if(c.wp)w=c.wp*W}
+      else if(typeof c.w==='number')w=c.w;
+      if(c.h==='match')h=H-num(c.mt,0)-num(c.mb,0);
+      else if(c.h==='cons'){h=ah!==null?ah:0;if(c.hp)h=c.hp*H}
+      else if(typeof c.h==='number')h=c.h;
+      if(w===undefined||h===undefined){
+        var avail=aw!==null?aw:W-num(c.ml,0)-num(c.mr,0);
+        var nat=natural(c,w!==undefined?w:null,avail);
+        if(w===undefined)w=Math.min(nat.w,avail);
+        if(h===undefined){
+          if(nat.w!==w||w!==undefined){nat=natural(c,w,avail)}
+          h=nat.h;
+        }
+      }
+      var left,top;
+      if(L!==undefined&&Rr!==undefined){var hb=num(c.hb,.5);left=L+(Rr-L-w)*hb}
+      else if(L!==undefined)left=L;
+      else if(Rr!==undefined)left=Rr-w;
+      else left=num(c.ml,0);
+      if(T!==undefined&&B!==undefined){var vb=num(c.vb,.5);top=T+(B-T-h)*vb}
+      else if(T!==undefined)top=T;
+      else if(B!==undefined)top=B-h;
+      else top=num(c.mt,0);
+      var nr={l:left,t:top,r:left+w,b:top+h,w:w,h:h};
+      if(R.l!==nr.l||R.t!==nr.t||R.r!==nr.r||R.b!==nr.b){changed=true}
+      c.R=nr;
+    });
+    if(!changed)break;
+  }
+  kids.forEach(function(e){
+    var c=e._c,R=c.R;
+    if(R.w===undefined)return;
+    e.style.left=(R.l+pl)+'px';e.style.top=(R.t+pt)+'px';e.style.width=R.w+'px';e.style.height=R.h+'px';e.style.maxWidth='none';
+    e.style.visibility='';
+  });
+  cl.dataset.solved='1';
+}
+function solveAll(root){
+  (root||document).querySelectorAll('.cl').forEach(solve);
+}
+window.solveConstraints=solveAll;
+window.addEventListener('load',function(){solveAll();setTimeout(solveAll,150);setTimeout(solveAll,600)});
+window.addEventListener('resize',function(){document.querySelectorAll('.cl').forEach(function(e){e.dataset.solved=''});solveAll()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){document.querySelectorAll('.cl').forEach(function(e){e.dataset.solved=''});solveAll()});
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var rb=e.target.closest('.rb');
+  if(rb){var g=rb.closest('[data-radiogroup]');if(g){g.querySelectorAll('.rb').forEach(function(x){x.classList.remove('checked')});}rb.classList.add('checked');}
+});
+</script>
+</body></html>

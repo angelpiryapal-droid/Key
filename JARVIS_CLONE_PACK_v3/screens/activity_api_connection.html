@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunset">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JARVIS - activity_api_connection</title>
+<style>
+[data-theme=light]{--windowBackground:#EEF2F9;--colorPrimary:#2F6BFF;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(255,255,255,0.722);--colorOnSurface:#0F172A;--themeBg:#EEF2F9;--themeSurface:rgba(255,255,255,0.722);--themeCardBg:rgba(255,255,255,0.722);--themeCardBorder:#CBD5E1;--themeCardGlassStart:rgba(255,255,255,0.941);--themeCardGlassEnd:rgba(255,255,255,0.651);--themeDockBg:rgba(255,255,255,0.800);--themeDockGlassStart:rgba(255,255,255,0.980);--themeDockGlassEnd:rgba(255,255,255,0.722);--themeDockBorder:#CBD5E1;--themeGlassSpecular:#FFFFFF;--themeChipBg:rgba(255,255,255,0.400);--themeInputBg:rgba(255,255,255,0.722);--themeTextPrimary:#0F172A;--themeTextSecondary:#475569;--themeTextMuted:#64748B;--themeAccent1:#2F6BFF;--themeAccent2:#8B5CF6;--themeAccent3:#06B6D4;--themeAccent:#2F6BFF;--themeAccentLight:#E0E7FF}
+[data-theme=light] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(47,107,255,0.149), rgba(47,107,255,0.063), rgba(47,107,255,0.000))}
+[data-theme=light] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(139,92,246,0.125), rgba(139,92,246,0.051), rgba(139,92,246,0.000))}
+[data-theme=light] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(6,182,212,0.102), rgba(6,182,212,0.043), rgba(6,182,212,0.000))}
+[data-theme=dark]{--windowBackground:#070914;--colorPrimary:#5B8CFF;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(20,27,61,0.200);--colorOnSurface:#F8FAFC;--themeBg:#070914;--themeSurface:rgba(20,27,61,0.200);--themeCardBg:rgba(20,27,61,0.200);--themeCardBorder:rgba(91,140,255,0.302);--themeCardGlassStart:rgba(27,38,84,0.302);--themeCardGlassEnd:rgba(15,23,51,0.102);--themeDockBg:rgba(15,21,53,0.400);--themeDockGlassStart:rgba(23,32,72,0.502);--themeDockGlassEnd:rgba(11,16,40,0.302);--themeDockBorder:rgba(91,140,255,0.400);--themeGlassSpecular:#80A5FF;--themeChipBg:rgba(26,36,78,0.200);--themeInputBg:rgba(20,27,61,0.200);--themeTextPrimary:#F8FAFC;--themeTextSecondary:#94A3B8;--themeTextMuted:#64748B;--themeAccent1:#5B8CFF;--themeAccent2:#A78BFA;--themeAccent3:#22D3EE;--themeAccent:#5B8CFF;--themeAccentLight:#1E2858}
+[data-theme=dark] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(91,140,255,0.200), rgba(91,140,255,0.078), rgba(91,140,255,0.000))}
+[data-theme=dark] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(167,139,250,0.149), rgba(167,139,250,0.059), rgba(167,139,250,0.000))}
+[data-theme=dark] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(34,211,238,0.125), rgba(34,211,238,0.047), rgba(34,211,238,0.000))}
+[data-theme=red]{--windowBackground:#0E0307;--colorPrimary:#FF4D5E;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(45,10,19,0.200);--colorOnSurface:#FFF1F2;--themeBg:#0E0307;--themeSurface:rgba(45,10,19,0.200);--themeCardBg:rgba(45,10,19,0.200);--themeCardBorder:rgba(255,77,94,0.349);--themeCardGlassStart:rgba(58,15,26,0.302);--themeCardGlassEnd:rgba(26,5,13,0.102);--themeDockBg:rgba(36,6,14,0.400);--themeDockGlassStart:rgba(48,10,20,0.502);--themeDockGlassEnd:rgba(23,4,9,0.302);--themeDockBorder:rgba(255,77,94,0.400);--themeGlassSpecular:#FFA6B0;--themeChipBg:rgba(56,13,23,0.200);--themeInputBg:rgba(45,10,19,0.200);--themeTextPrimary:#FFF1F2;--themeTextSecondary:#FDA4AF;--themeTextMuted:#BE727E;--themeAccent1:#FF4D5E;--themeAccent2:#FB7185;--themeAccent3:#F97316;--themeAccent:#FF4D5E;--themeAccentLight:#3A0C16}
+[data-theme=red] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(255,77,94,0.200), rgba(255,77,94,0.078), rgba(255,77,94,0.000))}
+[data-theme=red] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(251,113,133,0.149), rgba(251,113,133,0.059), rgba(251,113,133,0.000))}
+[data-theme=red] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(249,115,22,0.125), rgba(249,115,22,0.047), rgba(249,115,22,0.000))}
+[data-theme=sunset]{--windowBackground:#FFF0EA;--colorPrimary:#FF6A3D;--colorOnPrimary:#FFFFFF;--colorSurface:rgba(255,242,236,0.800);--colorOnSurface:#2E1020;--themeBg:#FFF0EA;--themeSurface:rgba(255,242,236,0.800);--themeCardBg:rgba(255,242,236,0.800);--themeCardBorder:rgba(46,16,32,0.251);--themeCardGlassStart:rgba(255,255,255,0.961);--themeCardGlassEnd:rgba(255,226,215,0.702);--themeDockBg:rgba(255,240,235,0.902);--themeDockGlassStart:rgba(255,255,255,0.980);--themeDockGlassEnd:rgba(255,232,223,0.800);--themeDockBorder:rgba(46,16,32,0.251);--themeGlassSpecular:#FFFFFF;--themeChipBg:rgba(255,255,255,0.502);--themeInputBg:rgba(255,242,236,0.800);--themeTextPrimary:#2E1020;--themeTextSecondary:#783A5B;--themeTextMuted:#9C6282;--themeAccent1:#FF6A3D;--themeAccent2:#F43F5E;--themeAccent3:#8B5CF6;--themeAccent:#FF6A3D;--themeAccentLight:#FFE6DD}
+[data-theme=sunset] .a-themeGlowBlob1{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(255,106,61,0.149), rgba(255,106,61,0.063), rgba(255,106,61,0.000))}
+[data-theme=sunset] .a-themeGlowBlob2{border-radius:50%;background:radial-gradient(circle 130px at 50% 50%, rgba(244,63,94,0.125), rgba(244,63,94,0.051), rgba(244,63,94,0.000))}
+[data-theme=sunset] .a-themeGlowBlob3{border-radius:50%;background:radial-gradient(circle 140px at 50% 50%, rgba(139,92,246,0.102), rgba(139,92,246,0.043), rgba(139,92,246,0.000))}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--themeBg);font-family:Roboto,"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--themeTextPrimary)}
+body{-webkit-font-smoothing:antialiased}
+.v{position:relative;display:block}
+.v.gone{display:none!important}
+.v.invisible{visibility:hidden}
+.tv{display:block;word-wrap:break-word;overflow-wrap:break-word}
+.tv.flex{display:flex}
+.ll{display:flex}
+.fl{display:grid}
+.fl>*{grid-area:1/1}
+.cl{position:relative}
+.cl>.cc{position:absolute;left:0;top:0}
+.sv{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.sv::-webkit-scrollbar{display:none}
+.hsv{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;display:flex}
+.hsv::-webkit-scrollbar{display:none}
+svg.vec{display:block;flex-shrink:0}
+svg.vec.tint path{fill:var(--tint)!important}
+.ivw{display:block;flex-shrink:0;overflow:hidden}
+.ivw img,.ivw svg{width:100%;height:100%;display:block}
+.ivw svg.nat{width:auto;height:auto}
+.ivw img.fit{object-fit:contain}.ivw img.crop{object-fit:cover}.ivw img.xy{object-fit:fill}
+button.v,.btn{cursor:pointer;border:0;font-family:inherit;display:flex;align-items:center;justify-content:center;text-align:center}
+.mb{min-height:40px;padding:0 24px;border-radius:20px;font-size:14px;font-weight:500;letter-spacing:.0178em;background:var(--colorPrimary);color:var(--colorOnPrimary)}
+.mb.outlined{background:transparent;color:var(--colorPrimary);border:1px solid var(--themeCardBorder)}
+.mb.text{background:transparent;color:var(--colorPrimary);padding:0 12px}
+.mb .ic{margin-right:8px;display:flex}
+.rb{display:flex;align-items:center;cursor:pointer}
+.rb .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--themeTextMuted);flex-shrink:0;position:relative;margin-right:8px}
+.rb.checked .dot{border-color:var(--themeAccent)}
+.rb.checked .dot:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--themeAccent)}
+.rb.nodot .dot{display:none}
+.sw{position:relative;display:inline-block;min-width:52px;min-height:32px;flex-shrink:0}
+.swl{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.swl .swt{flex:1;padding-right:12px}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw .tr{position:absolute;inset:0;border-radius:16px;border:2px solid var(--themeTextMuted);background:var(--themeCardBg);transition:.2s}
+.sw .th{position:absolute;left:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--themeTextMuted);transition:.2s}
+.sw input:checked~.tr{background:var(--themeAccent);border-color:var(--themeAccent)}
+.sw input:checked~.th{left:28px;width:24px;height:24px;margin-top:-12px;background:#fff}
+input.et,textarea.et,select.et{font-family:inherit;border:0;outline:0;background:transparent;width:100%}
+.til{position:relative;display:block;border:1px solid var(--themeCardBorder);border-radius:12px;padding:0}
+.til input{padding:16px;font-size:16px;color:var(--themeTextPrimary)}
+.til .lbl{position:absolute;left:12px;top:-8px;padding:0 4px;font-size:12px;background:var(--themeBg);color:var(--themeTextMuted)}
+.recycler{overflow-y:auto;scrollbar-width:none}
+.webview{overflow:hidden;position:relative}
+.webview iframe{border:0;width:100%;height:100%;background:transparent;display:block}
+.layer{position:absolute;z-index:-1;pointer-events:none}
+.iso{isolation:isolate}
+::placeholder{color:var(--themeTextMuted);opacity:1}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+</style></head>
+<body>
+<div class="v cl" style="height:100%;background:var(--themeBg)"><div class="v ll cc" style="padding-top:16px;padding-bottom:12px;padding-left:16px;padding-right:16px;flex-direction:row;align-items:center;visibility:hidden" id="topBar" data-c="{&quot;t&quot;:[&quot;parent&quot;,&quot;t&quot;],&quot;w&quot;:&quot;match&quot;}"><div class="v ivw btn flexc" style="width:44px;flex-shrink:0;height:44px;border-radius:16px 16px 16px 16px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));--tint:var(--themeTextPrimary);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer" id="btnBack" aria-label="Back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" class="vec nat tint"><path d="M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z" fill="#F4F4F6"/></svg></div>
+<div class="v ll" style="flex:1 1 0%;min-width:0;margin-left:14px;flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:20px;color:#0F172A;font-weight:700">API &amp; Connection</div>
+<div class="v tv" style="font-size:12px;color:#64748B">Gemini Live WebSocket &amp; Engine</div></div></div>
+<div class="v sv cc" style="padding-left:20px;padding-right:20px;display:block;visibility:hidden" data-c="{&quot;t&quot;:[&quot;topBar&quot;,&quot;b&quot;],&quot;b&quot;:[&quot;layoutBottomBar&quot;,&quot;t&quot;],&quot;w&quot;:&quot;match&quot;,&quot;h&quot;:&quot;cons&quot;}"><div class="v ll" style="padding-top:8px;padding-bottom:24px;flex-direction:column;align-items:flex-start"><div class="v ll" style="align-self:stretch;margin-bottom:18px;padding-top:18px;padding-bottom:18px;padding-left:18px;padding-right:18px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v ll" style="align-self:stretch;flex-direction:row;align-items:center"><div class="v iso" style="width:10px;flex-shrink:0;height:10px;position:relative" id="viewStatusDot"><div class="layer" style="inset:0px 0px 0px 0px;border-radius:50%;border:2px solid rgba(255,255,255,0.902);background:#10B981"></div><div class="layer" style="inset:3px 12px 0px 12px;border-radius:50%;background:#10B981"></div></div>
+<div class="v tv" style="margin-left:8px;font-size:13px;color:var(--themeTextPrimary);font-weight:700;letter-spacing:0.06em" id="tvLiveStatus">ONLINE • READY</div>
+<div class="v" style="height:1px;flex-shrink:0;flex:1 1 0%;min-width:0"></div>
+<div class="v tv" style="font-size:12px;color:var(--themeAccent);font-weight:700" id="tvPingResult">Ping: -- ms</div></div>
+<div class="v tv" style="margin-top:8px;font-size:12px;color:var(--themeTextMuted)" id="tvEndpointSummary">wss://generativelanguage.googleapis.com (Gemini 2.0 Live Protocol)</div>
+<button class="v mb outlined" style="height:40px;flex-shrink:0;margin-top:12px;font-size:12px;color:var(--themeAccent);font-weight:500;border:1px solid var(--themeAccent)" id="btnTestConnection"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" class="vec "><path d="M12,3v18h2V3h-2zM8,6v12h2V6H8zM4,9v6h2V9H4zM16,6v12h2V6h-2zM20,9v6h2V9h-2z" fill="#2563EB"/></svg></span>Test Connection &amp; Latency</button></div>
+<div class="v tv" style="margin-bottom:8px;font-size:13px;color:var(--themeTextMuted);font-weight:700">API Credentials</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:18px;padding-top:18px;padding-bottom:18px;padding-left:18px;padding-right:18px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">Gemini API Key</div>
+<div class="v tv" style="margin-top:2px;font-size:12px;color:var(--themeTextMuted)">Direct authorization key from Google AI Studio</div>
+<div class="v til" style="align-self:stretch;margin-top:12px;border-radius:12px;border-color:var(--themeAccent);display:block" id="tilApiKey"><input class="v et" style="font-size:14px;color:var(--themeTextPrimary)" id="etApiKey" placeholder="AIzaSy..." type="password"></div>
+<div class="v ll" style="align-self:stretch;margin-top:10px;flex-direction:row;align-items:flex-start"><button class="v mb outlined" style="height:38px;flex-shrink:0;margin-right:8px;font-size:12px;color:var(--themeAccent);font-weight:500;border:1px solid var(--themeAccent)" id="btnPasteKey">Paste Clipboard</button>
+<button class="v mb outlined" style="height:38px;flex-shrink:0;font-size:12px;color:var(--themeTextMuted);font-weight:500;border:1px solid var(--themeTextMuted)" id="btnClearKey">Clear</button></div></div>
+<div class="v tv" style="margin-bottom:8px;font-size:13px;color:var(--themeTextMuted);font-weight:700">Model Engine</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:18px;padding-top:14px;padding-bottom:14px;padding-left:14px;padding-right:14px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start" id="rgModelGroup" data-radiogroup="1"><div class="v rb" style="align-self:stretch;padding-top:8px;padding-bottom:8px;font-size:13px;color:var(--themeTextPrimary);font-weight:500;align-items:center" id="rbModelFlashThinking"><span class="dot"></span><span>gemini-3.1-flash (Ultra-Low Latency Live • ~700ms Recommended)</span></div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;background:var(--themeCardBorder)"></div>
+<div class="v rb" style="align-self:stretch;padding-top:8px;padding-bottom:8px;font-size:13px;color:var(--themeTextPrimary);font-weight:500;align-items:center" id="rbModelFlash20"><span class="dot"></span><span>gemini-3.8-live (Flagship Conversational Intelligence)</span></div>
+<div class="v" style="height:1px;flex-shrink:0;align-self:stretch;background:var(--themeCardBorder)"></div>
+<div class="v rb" style="align-self:stretch;padding-top:8px;padding-bottom:8px;font-size:13px;color:var(--themeTextPrimary);font-weight:500;align-items:center" id="rbModelFlash15"><span class="dot"></span><span>gemini-3.1-flash (Balanced Multi-Model Autonomous Agent)</span></div></div>
+<div class="v tv" style="margin-bottom:8px;font-size:13px;color:var(--themeTextMuted);font-weight:700">Custom Endpoint (Optional)</div>
+<div class="v ll" style="align-self:stretch;margin-bottom:24px;padding-top:18px;padding-bottom:18px;padding-left:18px;padding-right:18px;border-radius:22px 22px 22px 22px;border:1.2px solid var(--themeCardBorder);background:linear-gradient(315deg, var(--themeCardGlassStart), var(--themeCardGlassEnd));flex-direction:column;align-items:flex-start"><div class="v tv" style="font-size:15px;color:var(--themeTextPrimary);font-weight:700">Custom Gateway URL</div>
+<div class="v tv" style="margin-top:2px;font-size:12px;color:var(--themeTextMuted)">Override standard Google endpoint with your proxy or relay (leave empty for default)</div>
+<div class="v til" style="align-self:stretch;margin-top:12px;border-radius:12px;border-color:var(--themeAccent);display:block"><input class="v et" style="font-size:14px;color:var(--themeTextPrimary)" id="etCustomEndpoint" placeholder="wss://your-gateway.com/live"></div></div></div></div>
+<div class="v ll cc" style="padding-top:12px;padding-bottom:20px;padding-left:20px;padding-right:20px;background:var(--themeBg);flex-direction:row;align-items:flex-start;visibility:hidden" id="layoutBottomBar" data-c="{&quot;b&quot;:[&quot;parent&quot;,&quot;b&quot;],&quot;w&quot;:&quot;match&quot;}"><button class="v mb" style="height:54px;flex-shrink:0;flex:1 1 auto;border-radius:24px 24px 24px 24px;border:1.2px solid rgba(255,255,255,0.251);background:@null;font-size:15px;color:#FFFFFF;font-weight:700" id="btnSaveConnection">Save &amp; Apply Configuration</button></div></div>
+<script>
+(function(){
+function num(v,d){return v===undefined||v===null?d:v}
+function solve(cl){
+  if(!cl||cl.dataset.solved==='busy')return;
+  cl.dataset.solved='busy';
+  var cs=getComputedStyle(cl);
+  var pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+  var W=cl.clientWidth-pl-pr,H=cl.clientHeight-pt-pb;
+  if(cl.dataset.hw){
+    var ks=[].slice.call(cl.children).filter(function(e){return e.classList.contains('cc')&&e.dataset.c});
+    var mx=0;
+    ks.forEach(function(e){var c=JSON.parse(e.dataset.c);var hh;
+      if(typeof c.h==='number')hh=c.h;else{e.style.width=(typeof c.w==='number'?c.w+'px':'auto');e.style.height='auto';e.style.maxWidth=W+'px';e.style.visibility='hidden';hh=Math.ceil(e.getBoundingClientRect().height-0.01)}
+      mx=Math.max(mx,hh+(c.mt||0)+(c.mb||0))});
+    cl.style.height=(mx+pt+pb)+'px';H=mx;
+  }
+  var kids=[].slice.call(cl.children).filter(function(e){return e.classList.contains('cc')&&e.dataset.c});
+  if(!(W>0)||!(H>0)){cl.dataset.solved='';return}
+  var info={};
+  kids.forEach(function(e){var c=JSON.parse(e.dataset.c);c.el=e;c.id=e.id;info[e.id||('#'+kids.indexOf(e))]=c;e._c=c;c.R={};c.sz={}});
+  var byId={};kids.forEach(function(e){if(e.id)byId[e.id]=e._c});
+  function edge(tid,side){
+    if(tid==='parent'){return {l:0,t:0,r:W,b:H}[side]}
+    var t=byId[tid];if(!t)return undefined;return t.R[side];
+  }
+  var natural=function(c,fw,maxw){
+    var e=c.el;e.style.width=fw!=null?fw+'px':'auto';e.style.height='auto';
+    e.style.maxWidth=(maxw!=null?maxw:W)+'px';
+    var r=e.getBoundingClientRect();return {w:Math.ceil(r.width-0.01),h:Math.ceil(r.height-0.01)};
+  };
+  for(var it=0;it<12;it++){
+    var changed=false;
+    kids.forEach(function(e){
+      var c=e._c,R=c.R;
+      var L=undefined,Rr=undefined,T=undefined,B=undefined;
+      if(c.l){var v=edge(c.l[0],c.l[1]);if(v!==undefined)L=v+num(c.ml,0)}
+      if(c.r){var v=edge(c.r[0],c.r[1]);if(v!==undefined)Rr=v-num(c.mr,0)}
+      if(c.t){var v=edge(c.t[0],c.t[1]);if(v!==undefined)T=v+num(c.mt,0)}
+      if(c.b){var v=edge(c.b[0],c.b[1]);if(v!==undefined)B=v-num(c.mb,0)}
+      if(c.l&&L===undefined||c.r&&Rr===undefined||c.t&&T===undefined||c.b&&B===undefined)return;
+      var w,h;
+      var aw=(L!==undefined&&Rr!==undefined)?Math.max(0,Rr-L):null;
+      var ah=(T!==undefined&&B!==undefined)?Math.max(0,B-T):null;
+      if(c.w==='match')w=W-num(c.ml,0)-num(c.mr,0);
+      else if(c.w==='cons'){w=aw!==null?aw:0;if(c.wp)w=c.wp*W}
+      else if(typeof c.w==='number')w=c.w;
+      if(c.h==='match')h=H-num(c.mt,0)-num(c.mb,0);
+      else if(c.h==='cons'){h=ah!==null?ah:0;if(c.hp)h=c.hp*H}
+      else if(typeof c.h==='number')h=c.h;
+      if(w===undefined||h===undefined){
+        var avail=aw!==null?aw:W-num(c.ml,0)-num(c.mr,0);
+        var nat=natural(c,w!==undefined?w:null,avail);
+        if(w===undefined)w=Math.min(nat.w,avail);
+        if(h===undefined){
+          if(nat.w!==w||w!==undefined){nat=natural(c,w,avail)}
+          h=nat.h;
+        }
+      }
+      var left,top;
+      if(L!==undefined&&Rr!==undefined){var hb=num(c.hb,.5);left=L+(Rr-L-w)*hb}
+      else if(L!==undefined)left=L;
+      else if(Rr!==undefined)left=Rr-w;
+      else left=num(c.ml,0);
+      if(T!==undefined&&B!==undefined){var vb=num(c.vb,.5);top=T+(B-T-h)*vb}
+      else if(T!==undefined)top=T;
+      else if(B!==undefined)top=B-h;
+      else top=num(c.mt,0);
+      var nr={l:left,t:top,r:left+w,b:top+h,w:w,h:h};
+      if(R.l!==nr.l||R.t!==nr.t||R.r!==nr.r||R.b!==nr.b){changed=true}
+      c.R=nr;
+    });
+    if(!changed)break;
+  }
+  kids.forEach(function(e){
+    var c=e._c,R=c.R;
+    if(R.w===undefined)return;
+    e.style.left=(R.l+pl)+'px';e.style.top=(R.t+pt)+'px';e.style.width=R.w+'px';e.style.height=R.h+'px';e.style.maxWidth='none';
+    e.style.visibility='';
+  });
+  cl.dataset.solved='1';
+}
+function solveAll(root){
+  (root||document).querySelectorAll('.cl').forEach(solve);
+}
+window.solveConstraints=solveAll;
+window.addEventListener('load',function(){solveAll();setTimeout(solveAll,150);setTimeout(solveAll,600)});
+window.addEventListener('resize',function(){document.querySelectorAll('.cl').forEach(function(e){e.dataset.solved=''});solveAll()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){document.querySelectorAll('.cl').forEach(function(e){e.dataset.solved=''});solveAll()});
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var rb=e.target.closest('.rb');
+  if(rb){var g=rb.closest('[data-radiogroup]');if(g){g.querySelectorAll('.rb').forEach(function(x){x.classList.remove('checked')});}rb.classList.add('checked');}
+});
+</script>
+</body></html>
